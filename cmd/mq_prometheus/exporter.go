@@ -581,6 +581,7 @@ func (e *exporter) Collect(ch chan<- prometheus.Metric) {
 							if usage != "" {
 								labels := prometheus.Labels{"qmgr": config.cf.QMgrName,
 									"queue":       key,
+									"qmid":        mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER),
 									"usage":       usage,
 									"description": mqmetric.GetObjectDescription(key, ibmmq.MQOT_Q),
 									"cluster":     mqmetric.GetQueueAttribute(key, ibmmq.MQCA_CLUSTER_NAME),
@@ -676,7 +677,8 @@ func (e *exporter) Collect(ch chan<- prometheus.Metric) {
 							"usage":       usage,
 							"description": mqmetric.GetObjectDescription(qName, ibmmq.MQOT_Q),
 							"cluster":     mqmetric.GetQueueAttribute(qName, ibmmq.MQCA_CLUSTER_NAME),
-							"queue":       qName}
+							"queue":       qName,
+							"qmid":        mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)}
 						if showAndSupportsCustomLabel() {
 							labels["custom"] = mqmetric.GetObjectCustom(qName, ibmmq.MQOT_Q)
 						}
@@ -760,7 +762,8 @@ func (e *exporter) Collect(ch chan<- prometheus.Metric) {
 							"usage":       usage,
 							"description": mqmetric.GetObjectDescription(qName, ibmmq.MQOT_Q),
 							"cluster":     mqmetric.GetQueueAttribute(qName, ibmmq.MQCA_CLUSTER_NAME),
-							"queue":       qName}
+							"queue":       qName,
+							"qmid":        mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)}
 						if showAndSupportsCustomLabel() {
 							labels["custom"] = mqmetric.GetObjectCustom(qName, ibmmq.MQOT_Q)
 						}
@@ -1286,7 +1289,7 @@ values and suitable labels. These tags have to all be used
 when the metrics are collected by Prometheus.
 */
 func newMqVec(elem *mqmetric.MonElement) *MQVec {
-	queueLabelNames := []string{"queue", "qmgr", "platform", "usage", "description", "cluster"}
+	queueLabelNames := []string{"queue", "qmgr", "platform", "usage", "description", "cluster", "qmid"}
 	if showAndSupportsCustomLabel() {
 		queueLabelNames = append(queueLabelNames, "custom")
 	}
@@ -1421,7 +1424,7 @@ func newMqVecObj(attr *mqmetric.StatusAttribute, objectType string) *MQVec {
 	// Adding the polling queue status options means we can use this block for
 	// additional attributes. They should have the same labels as the stats generated
 	// through resource publications.
-	queueLabels := []string{"qmgr", "platform", objectType, "usage", "description", "cluster"}
+	queueLabels := []string{"qmgr", "platform", objectType, "usage", "description", "cluster", "qmid"}
 	if showAndSupportsCustomLabel() {
 		queueLabels = append(queueLabels, "custom")
 	}

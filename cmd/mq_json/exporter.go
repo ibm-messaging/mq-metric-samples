@@ -267,6 +267,7 @@ func Collect() error {
 							} else {
 								usageString := getUsageString(key)
 								pt.Tags["queue"] = key
+								pt.Tags["qmid"] = mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)
 								pt.Tags["usage"] = usageString
 								pt.ObjectType = "queue"
 								pt.Tags["description"] = mqmetric.GetObjectDescription(key, ibmmq.MQOT_Q)
@@ -334,6 +335,7 @@ func Collect() error {
 								pt.Tags = make(map[string]string)
 								pt.Tags["qmgr"] = strings.TrimSpace(config.cf.QMgrName)
 								pt.Tags["queue"] = qName
+								pt.Tags["qmid"] = mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)
 								pt.Tags["usage"] = usageString
 								pt.Tags["description"] = mqmetric.GetObjectDescription(qName, ibmmq.MQOT_Q)
 								if showAndSupportsCustomLabel() {
@@ -427,6 +429,7 @@ func Collect() error {
 									pt.Tags = make(map[string]string)
 									pt.Tags["qmgr"] = strings.TrimSpace(config.cf.QMgrName)
 									pt.Tags["queue"] = qName
+									pt.Tags["qmid"] = mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)
 									pt.Tags["usage"] = usageString
 									pt.Tags["description"] = mqmetric.GetObjectDescription(qName, ibmmq.MQOT_Q)
 									if showAndSupportsCustomLabel() {
