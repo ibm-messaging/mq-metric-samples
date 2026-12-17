@@ -1,6 +1,9 @@
 # Changelog
 Newest updates are at the top of this file.
 
+### Dec 03 2026 (no new version)
+* Add `qmid` tag/label for queue metrics, as already done for the published qmgr metrics. Existing queue series gain a new label, so check any rules that match on an exact label set
+
 ### Nov 09 2026 (no new version)
 * Extend amqsevtg to optionally send formatted MQ events direct to a Kafka topic
 

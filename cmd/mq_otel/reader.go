@@ -396,6 +396,7 @@ func GetMetrics(ctx context.Context, meter metric.Meter) error {
 							tags["nha"] = strings.Replace(key, mqmetric.NativeHAKeyPrefix, "", -1)
 						} else {
 							tags["queue"] = key
+							tags["qmid"] = mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)
 							series = "queue"
 							usage := ""
 							if usageAttr, ok := mqmetric.GetObjectStatus("", mqmetric.OT_Q).Attributes[mqmetric.ATTR_Q_USAGE].Values[key]; ok {
@@ -471,6 +472,7 @@ func GetMetrics(ctx context.Context, meter metric.Meter) error {
 							"qmgr": config.cf.QMgrName,
 						}
 						tags["queue"] = qName
+						tags["qmid"] = mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)
 						tags["platform"] = platformString
 						usage := ""
 						if usageAttr, ok := mqmetric.GetObjectStatus("", mqmetric.OT_Q).Attributes[mqmetric.ATTR_Q_USAGE].Values[key]; ok {
@@ -514,6 +516,7 @@ func GetMetrics(ctx context.Context, meter metric.Meter) error {
 						"qmgr": config.cf.QMgrName,
 					}
 					tags["queue"] = qName
+					tags["qmid"] = mqmetric.GetQueueManagerAttribute(config.cf.QMgrName, ibmmq.MQCA_Q_MGR_IDENTIFIER)
 					tags["platform"] = platformString
 					usage := ""
 					if usageAttr, ok := mqmetric.GetObjectStatus("", mqmetric.OT_Q).Attributes[mqmetric.ATTR_Q_USAGE].Values[key]; ok {
